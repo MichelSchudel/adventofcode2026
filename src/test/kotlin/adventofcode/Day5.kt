@@ -38,7 +38,8 @@ class Day5 {
         var currentSet = setOf("0")
         do {
             val newSet = currentSet.flatMap { n-> model.map { it.process(n) } }.toSet()
-            if (newSet == currentSet) break else currentSet = newSet
+
+            if (currentSet == currentSet + newSet) break else currentSet = currentSet + newSet
         } while (true)
 
         return currentSet.sumOf { it.toLong() }
